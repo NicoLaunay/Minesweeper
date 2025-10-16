@@ -2,8 +2,10 @@ from functionsGame import *
 from functionsPrintASCII import *
 import os
 
-SIZE = 10
-NBMINES = 1
+os.system('cls' if os.name == 'nt' else 'clear')
+
+SIZE = int(input("Quelle taille de jeu souhaitez-vous ? (nombre de cases de côté): "))
+NBMINES = int(input("Combien de mines souhaitez-vous ? "))
 TXTLEGEND = "abcdefghijklmnopqrstwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 minesMap = minesMapGenerate(SIZE, NBMINES)
@@ -16,7 +18,6 @@ hasWon = False
 nbCellsRevealed = 0
 nbSafeCells = SIZE*SIZE - NBMINES
 
-os.system('cls' if os.name == 'nt' else 'clear')
 printAsciiMapSmall(mapToPrint, 1)
 print()
 
@@ -79,19 +80,19 @@ while not isGameOver:
 
     if isGameOver:
         if hasWon:
-            print(" ____                         _ ")
-            print("|  _ \                       | |")
-            print("| |_) |_ __ __ ___   _____   | |")
-            print("|  _ <| '__/ _` \ \ / / _ \  | |")
-            print("| |_) | | | (_| |\ V / (_) | |_|")
-            print("|____/|_|  \__,_| \_/ \___/  (_)")
+            print(r" ____                         _ ")
+            print(r"|  _ \                       | |")
+            print(r"| |_) |_ __ __ ___   _____   | |")
+            print(r"|  _ <| '__/ _` \ \ / / _ \  | |")
+            print(r"| |_) | | | (_| |\ V / (_) | |_|")
+            print(r"|____/|_|  \__,_| \_/ \___/  (_)")
         else:
-            print(" ____   ____   ____  __  __ ")
-            print("|  _ \ / __ \ / __ \|  \/  |")
-            print("| |_) | |  | | |  | | \  / |")
-            print("|  _ <| |  | | |  | | |\/| |")
-            print("| |_) | |__| | |__| | |  | |")
-            print("|____/ \____/ \____/|_|  |_|")
+            print(r" ____   ____   ____  __  __ ")
+            print(r"|  _ \ / __ \ / __ \|  \/  |")
+            print(r"| |_) | |  | | |  | | \  / |")
+            print(r"|  _ <| |  | | |  | | |\/| |")
+            print(r"| |_) | |__| | |__| | |  | |")
+            print(r"|____/ \____/ \____/|_|  |_|")
             break
 
     printAsciiMapSmall(mapToPrint, 1)
